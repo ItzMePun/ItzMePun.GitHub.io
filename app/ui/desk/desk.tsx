@@ -64,8 +64,13 @@ function ArchiveLogin() {
 		window.location.href = ARCHIVE_URL;
 	};
 	return (
-		<form onSubmit={submit} className="space-y-3">
-			<p>This folder holds the old version of the site.</p>
+		<form onSubmit={submit} className="relative space-y-3">
+			{/* Sticky note: the password is meant to be easy to find */}
+			<p aria-label="Sticky note: password is password"
+				className={`${deskPixel.className} absolute -right-1 top-0 rotate-6 bg-[#ffe873] px-3 pb-3 pt-2 text-xl leading-none shadow-[2px_3px_0_#0003] [clip-path:polygon(0_0,100%_0,100%_85%,88%_100%,0_100%)]`}>
+				password:<br />password
+			</p>
+			<p className="pr-24">This folder holds the old version of the site.</p>
 			<label className="block" htmlFor="archive-password">Password</label>
 			<input id="archive-password" name="password" type="password" autoFocus autoComplete="off"
 				className="w-full border-2 border-[#1d1d1d] bg-white px-2 py-1 outline-none focus:border-[#1f5fbf]" />
@@ -211,7 +216,7 @@ export default function Desk({ about, resume, projects, experiences, personal }:
 		{ id: "projects", label: "Projects", src: NavLinks.projects.icon, onOpen: () => open("projects", "C:\\Projects", 600) },
 		{ id: "experience", label: "Experience", pixel: "chip", onOpen: () => open("experience", "C:\\Experience", 620) },
 		{ id: "personal", label: "Personal", src: NavLinks.personal.icon, onOpen: () => open("personal", "C:\\Personal", 520) },
-		{ id: "resume", label: "Resume.pdf", pixel: "pdf", onOpen: () => window.open(resume, "_blank") },
+		{ id: "resume", label: "Resume.pdf", pixel: "pdf", onOpen: () => window.open(resume, "_blank", "noopener") },
 		{ id: "contact", label: "Contact", src: NavLinks.contact.icon, onOpen: () => open("contact", "contact.exe", 420) },
 	];
 

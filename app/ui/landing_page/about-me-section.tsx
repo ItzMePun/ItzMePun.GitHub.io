@@ -50,6 +50,7 @@ export default async function AboutMeSection({section_id, section_className}: Se
                         key='Resume'
                         href={profile.resume}
                         target="_blank"
+                        rel="noopener noreferrer"
                         className={`
                             w-[60%]
                             aspect-[8.5/11.7]

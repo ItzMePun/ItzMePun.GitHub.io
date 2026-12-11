@@ -68,6 +68,7 @@ export default function ContactMeSection({ section_id, section_className }: Sect
                                     href={contact.link}
                                     className="flex gap-2 justify-start items-center"
                                     target="_blank"
+                                    rel="noopener noreferrer"
                                 >
                                     {content}
                                 </Link>
