@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Image from "next/image";
-import Link from "next/link";
-import { mono } from "@/app/ui/fonts";
+import StandaloneWindow from "@/app/ui/desk/standalone";
+import { deskPixel } from "@/app/ui/desk/fonts";
+import "@/app/ui/desk/desk.css";
 import { getProjectByName, getProjectSlugs } from "@/lib/projects";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -35,88 +35,26 @@ export default async function Page(props: PageProps) {
         notFound();
     }
 
-    const hasContent = project.content.trim().length > 0;
-
     return (
-        <main
-            className={`
-                ${mono.className}
-                flex flex-col
-            `}
-        >
+        <StandaloneWindow title={`${project.slug}.md`} wide>
+            <h1 className={`${deskPixel.className} mb-4 text-4xl leading-none`}>{project.name}</h1>
             {project.thumbnail ? (
-            <section className={`
-                pt-20 w-full h-dvh
-                bg-light-color-1
-                flex
-                items-center
-                justify-center
-                overflow-hidden
-                relative
-            `}>
-                <Image
-                    src={project.thumbnail}
-                    alt={project.name}
-                    fill
-                    priority
-                    className="object-contain"
-                />
-            </section>
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={project.thumbnail} alt={project.name} className="mb-4 w-full border border-[#1d1d1d]" />
             ) : null}
-            <section className={`
-                w-full
-                px-[10%]
-                py-[10%]
-                ${project.thumbnail ? "" : "pt-[calc(var(--navbar-height)+3rem)]"}
-                min-h-dvh
-                bg-light-color-2
-                flex flex-col
-                gap-6
-            `}>
-                <Link
-                    href="/projects"
-                    className="w-fit underline underline-offset-4 hover:opacity-80"
-                >
-                    ← All projects
-                </Link>
-                <h1 className="text-4xl md:text-5xl font-bold">{project.name}</h1>
-                {hasContent ? (
-                    <div className="markdown-body">
-                        <Markdown
-                            remarkPlugins={[remarkGfm]}
-                        >
-                            {project.content}
-                        </Markdown>
-                    </div>
-                ) : (
-                    <p className="text-lg">
-                        {project.summary}
-                    </p>
-                )}
-
-                {project.pictures.length > 0 ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-6">
-                        {project.pictures.map((picture) => (
-                            <a
-                                key={picture}
-                                href={picture}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="relative aspect-4/3 overflow-hidden rounded-xl bg-light-color-1 group"
-                            >
-                                <Image
-                                    src={picture}
-                                    alt={`${project.name} photo`}
-                                    fill
-                                    loading="lazy"
-                                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                                    className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                                />
-                            </a>
-                        ))}
-                    </div>
-                ) : null}
-            </section>
-        </main>
+            <div className="markdown-body desk-prose">
+                <Markdown remarkPlugins={[remarkGfm]}>{project.content.trim() || project.summary}</Markdown>
+            </div>
+            {project.pictures.length > 0 ? (
+                <div className="mt-6 grid grid-cols-2 gap-2 md:grid-cols-3">
+                    {project.pictures.map((picture, i) => (
+                        <a key={picture} href={picture} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden border border-[#1d1d1d]">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={picture} alt={`${project.name}, photo ${i + 1}`} loading="lazy" className="aspect-square w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+                        </a>
+                    ))}
+                </div>
+            ) : null}
+        </StandaloneWindow>
     );
 }

@@ -144,6 +144,7 @@ export default function Desk({ about, resume, projects, experiences, personal }:
 					)}
 					<Md>{p.content.trim() || p.summary}</Md>
 					{p.pictures.length > 0 && <Gallery pictures={p.pictures} alt={p.name} />}
+					<a href={`/projects/${p.slug}/`} className="mt-4 inline-block underline hover:bg-[#1f5fbf] hover:text-white">Open as its own page (to share)</a>
 				</>
 			);
 		}
@@ -223,8 +224,22 @@ export default function Desk({ about, resume, projects, experiences, personal }:
 	return (
 		<main className={`${deskMono.className} relative h-dvh overflow-hidden bg-[#2a6f6b] text-[#1d1d1d] [background-image:radial-gradient(#ffffff14_1px,transparent_1px)] [background-size:4px_4px]`}>
 			<h1 className="sr-only">{NAME}, {ROLE}</h1>
+			{/* Without JavaScript the desktop can't open windows: show a plain list instead */}
+			<noscript>
+				<style>{"#desk-boot{display:none}"}</style>
+				<div className="absolute inset-x-2 top-12 z-[600] max-h-[85dvh] overflow-y-auto border-2 border-[#1d1d1d] bg-[#ece6d6] p-4">
+					<p className="font-semibold">{NAME}</p>
+					<p className="mb-3">{about}</p>
+					<ul className="list-disc pl-5">
+						{projects.map((p) => (
+							<li key={p.slug}><a className="underline" href={`/projects/${p.slug}/`}>{p.name}</a></li>
+						))}
+						<li><a className="underline" href={resume}>Resume (PDF)</a></li>
+					</ul>
+				</div>
+			</noscript>
 			{!booted && (
-				<button onClick={skipBoot} aria-label="Skip start-up" className={`${deskPixel.className} absolute inset-0 z-[500] block bg-black p-8 text-left text-2xl leading-tight text-[#9cff9c]`}>
+				<button id="desk-boot" onClick={skipBoot} aria-label="Skip start-up" className={`${deskPixel.className} absolute inset-0 z-[500] block bg-black p-8 text-left text-2xl leading-tight text-[#9cff9c]`}>
 					<span className="desk-boot block">PunOS BIOS v1.0</span>
 					<span className="desk-boot block [animation-delay:.3s]">Checking memory… 640K OK</span>
 					<span className="desk-boot block [animation-delay:.6s]">Loading EEEBot drivers… OK</span>
