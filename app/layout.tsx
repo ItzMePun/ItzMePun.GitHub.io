@@ -1,5 +1,6 @@
-import NavBar from "@/app/ui/nav/navbar";
 import type { Metadata } from "next";
+import NavBar from "@/app/ui/nav/navbar";
+import NotOnHome from "@/app/ui/prototype/not-on-home";
 import "./globals.css";
 
 import { SITE_URL } from "@/lib/site";
@@ -28,7 +29,7 @@ export default async function RootLayout({
 			<body
 				className={`antialiased`}
 			>
-				<NavBar />
+				<NotOnHome><NavBar /></NotOnHome>
 				{children}
 			</body>
 		</html>

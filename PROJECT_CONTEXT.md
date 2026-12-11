@@ -95,6 +95,14 @@ pnpm check:assets # exact-case image path check (same as CI)
 - 🟡 Deferred by Pun: headshot, write-ups (charging trolley, pulse oximeter, Formula Student), Personal sections.
   Open choices: contrast palette (suggestions shown 2026-12-11), navbar on phones, contact form service. See 🙋 items in [TODO.md](TODO.md).
 
+## Redesign prototype (branch `prototype`, started 2026-12-11)
+
+Pun picked favourite sites (Dennis Snellenberg, Josh Comeau, Lynn Fisher, Jesse Zhou, Henry Heffernan, Maggie Appleton,
+Andy Matuschak, Low-tech Magazine, Lee Robinson). The `prototype` branch turns the home page into a switcher between
+design directions: `/?variant=studio|garden|desk|plain|current` (arrow keys or the bottom bar). Code: `app/ui/prototype/`.
+Throwaway: never merge that folder to `main`; fold the winning direction in properly. Pushing `prototype` does not deploy
+(the workflow only runs on `main`).
+
 ## Working agreements
 
 - Ask before changing any file (from the user's CLAUDE.md).
