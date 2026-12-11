@@ -10,3 +10,9 @@
 @media (prefers-reduced-motion: reduce) {
 	.desk-pop, .desk-boot { animation: none; }
 }
+
+/* Markdown extras in Desk OS colours, so they never pick up the old site's palette (which flips in dark mode) */
+.desk-prose blockquote { border-left-color: #1f5fbf; background: #ddd6c4; color: #1d1d1d; }
+.desk-prose code, .desk-prose pre { background: #1d1d1d; color: #ece6d6; }
+.desk-prose pre code { background: transparent; }
+.desk-prose th, .desk-prose td { border-color: #1d1d1d55; }

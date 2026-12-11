@@ -231,7 +231,7 @@ export default function Desk({ about, resume, projects, experiences, personal }:
 
 	return (
 		<main className={`${deskMono.className} relative h-dvh overflow-hidden bg-[#2a6f6b] text-[#1d1d1d] [background-image:radial-gradient(#ffffff14_1px,transparent_1px)] [background-size:4px_4px]`}>
-			<h1 className="sr-only">{NAME}, {ROLE}</h1>
+			<h1 className="sr-only text-white">{NAME}, {ROLE}</h1>
 			{/* Without JavaScript the desktop can't open windows: show a plain list instead */}
 			<noscript>
 				<style>{"#desk-boot{display:none}"}</style>
