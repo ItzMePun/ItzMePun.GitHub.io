@@ -1,7 +1,7 @@
 "use client";
 // The site as a small retro operating system: desktop icons open draggable windows.
 // Windows: about, projects folder (p:<slug>), experience list (e:<slug>), personal folder (h:<slug>), contact, archive.
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { ProjectProps } from "@/lib/props";
@@ -13,6 +13,10 @@ import { deskMono, deskPixel } from "./fonts";
 import { ARCHIVE_HASH, ARCHIVE_KEY, ARCHIVE_URL, sha256 } from "./archive";
 
 type Props = { about: string; resume: string; projects: ProjectProps[]; experiences: Experience[]; personal: PersonalEntry[] };
+// The boot screen plays once per visit: until the tab is closed (sessionStorage).
+const BOOT_KEY = "desk-booted";
+const bootSeen = () => sessionStorage.getItem(BOOT_KEY) === "1";
+
 type Win = { id: string; title: string; x: number; y: number; z: number; w: number };
 const topZ = (ws: Win[]) => Math.max(10, ...ws.map((w) => w.z)) + 1;
 
@@ -81,7 +85,9 @@ function ArchiveLogin() {
 }
 
 export default function Desk({ about, resume, projects, experiences, personal }: Props) {
-	const [booted, setBooted] = useState(false);
+	const [bootDone, setBooted] = useState(false);
+	const seen = useSyncExternalStore(() => () => {}, bootSeen, () => false);
+	const booted = bootDone || seen;
 	const [wins, setWins] = useState<Win[]>([]);
 	const [clock, setClock] = useState("");
 
@@ -98,9 +104,10 @@ export default function Desk({ about, resume, projects, experiences, personal }:
 
 	useEffect(() => {
 		const t = setTimeout(() => {
+			sessionStorage.setItem(BOOT_KEY, "1");
 			setBooted(true);
 			open("about", "about_me.txt", 520);
-		}, 1600);
+		}, bootSeen() ? 0 : 1600);
 		const tick = () => setClock(new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }));
 		tick();
 		const c = setInterval(tick, 10_000);
@@ -109,6 +116,7 @@ export default function Desk({ about, resume, projects, experiences, personal }:
 
 	const skipBoot = () => {
 		if (booted) return;
+		sessionStorage.setItem(BOOT_KEY, "1");
 		setBooted(true);
 		open("about", "about_me.txt", 520);
 	};
