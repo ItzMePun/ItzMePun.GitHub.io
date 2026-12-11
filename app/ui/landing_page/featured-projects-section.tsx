@@ -5,13 +5,11 @@ import { NavLinks } from "@/lib/links";
 import Link from 'next/link';
 import Image from 'next/image';
 import { SectionProps } from "@/lib/props";
-import { getProjectByName } from "@/lib/projects";
+import { getFeaturedProjects } from "@/lib/projects";
 
 export default async function FeaturedProjectsSection({section_id, section_className}: SectionProps) {
-    const featured_projects_slugs = ["eeebot", "chula-ml-project", "trash-to-treasure"];
-    const featured_projects = await Promise.all(
-        featured_projects_slugs.map((projectSlug) => getProjectByName(projectSlug))
-    );
+    // Pick featured projects with `featured: <n>` in content/projects/*.project.md
+    const featured_projects = await getFeaturedProjects();
 
     return (
         <section
@@ -24,21 +22,21 @@ export default async function FeaturedProjectsSection({section_id, section_class
                 px-10 md:px-25
                 py-25
                 gap-15
-                ${section_className}
+                ${section_className ?? ''}
             `}
         >
-            <h1 className="text-4xl flex justify-around">Featured Projects</h1>
+            <h2 className="text-4xl flex justify-around">Featured Projects</h2>
             <div className={`
                 flex justify-between 
                 flex-col md:flex-row
                 gap-10 md:gap-0
                 items-center
             `}>
-                {featured_projects_slugs.map((projectSlug, index) => (
+                {featured_projects.map((project) => (
                     <ProjectThumbnail
-                        key={projectSlug}
-                        slug={projectSlug}
-                        project={featured_projects[index]}
+                        key={project.slug}
+                        slug={project.slug}
+                        project={project}
                         className="w-[80%] md:w-[32.5%]"
                     />
                 ))}

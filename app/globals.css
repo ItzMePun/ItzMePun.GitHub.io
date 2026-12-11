@@ -40,7 +40,7 @@ body {
 
 .no-scrollbar {
 	-ms-overflow-style: none;
-	scrollbar-width: 0;
+	scrollbar-width: none;
 }
 
 .markdown-body {

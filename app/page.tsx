@@ -12,7 +12,7 @@ export default async function Page() {
 	return (
 	<main className={`${mono.className} max-w-screen no-scrollbar`}>
 		<LandingPageHeroSection section_id='hero'/>
-		<AboutMeSection section_className='about-me'/>
+		<AboutMeSection section_id='about'/>
 		<ExperienceSection section_id='experience'/>
 		<FeaturedProjectsSection section_id="featured-projects"/>
 		<SkillsSection section_id='skills'/>

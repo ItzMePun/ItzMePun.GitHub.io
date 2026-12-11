@@ -1,7 +1,7 @@
 import MyProfile from '@/lib/profile';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ProfileLinks } from '@/lib/links';
+import { NavLinks } from '@/lib/links';
 import { ArrowRightIcon } from '@heroicons/react/24/solid';
 import { SectionProps } from '@/lib/props';
 
@@ -35,7 +35,7 @@ export default async function AboutMeSection({section_id, section_className}: Se
                     gap-5
                     p-0 md:p-5
                 `}>
-                    <h1 className="text-5xl">About me</h1>
+                    <h2 className="text-5xl">About me</h2>
                     <p>{profile.about}</p>
                 </header>
                 
@@ -69,7 +69,7 @@ export default async function AboutMeSection({section_id, section_className}: Se
             <div className={`
                 flex
                 flex-col sm:flex-row
-                justfify-start
+                justify-start
                 items-center
                 gap-5
                 pl-[5%]
@@ -77,13 +77,13 @@ export default async function AboutMeSection({section_id, section_className}: Se
                 <p>less professional things about me</p>
                 <ArrowRightIcon className='w-10 rotate-90 sm:rotate-0'/>
                 <Link
-                    key={ProfileLinks.personal.name}
-                    href={ProfileLinks.personal.href}
+                    key={NavLinks.personal.name}
+                    href={NavLinks.personal.href}
                     className="w-50 sm:w-auto sm:h-30"
                 >
                     <Image 
-                        src={ProfileLinks.personal.icon}
-                        alt={ProfileLinks.personal.name}
+                        src={NavLinks.personal.icon}
+                        alt={NavLinks.personal.name}
                         width={60}
                         height={60}
                         className='justify-self-end w-full h-auto sm:w-auto sm:h-full aspect-square rotate-10'

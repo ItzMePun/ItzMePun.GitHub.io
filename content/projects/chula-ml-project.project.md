@@ -1,7 +1,8 @@
 ---
 name: Chula ML Project
-thumbnail: /project/chula/thumbnail.JPG
+thumbnail: /project/chula/thumbnail.jpg
 summary: At Chulalongkorn University, I worked on a building a machine learning model to help classify the chemical makeup of sweat samples. The objective of the project was to create a less intrusive method of quickly identifying the stage in a menstrual cycle a patient is at.
+featured: 2
 pictures: /project/chula/
 ---
 
@@ -16,7 +17,7 @@ method of identification when it is needed.
 
 # Why Machine Learning?
 
-My purpose on the project was to use build a machine learning model
+My purpose on the project was to build a machine learning model
 that will be used to classify the data. By doing this, the process
 of identifying patterns can be done more efficiently and the knowledge
 can be applied more easily as it would not rely on needing a human that
@@ -27,7 +28,7 @@ results could potentially be discovered to make the process more streamlined.
 
 Typically when using GC-IMS, the data is plotted onto a heat map
 in order to make the numbers more comprehensible to the human mind.
-In this scenerio, the data was given as the raw numbers. This
+In this scenario, the data was given as the raw numbers. This
 is because the computer can handle the data and we suspect it could even perform
 better using the raw data as input, rather than an image plot of the data.
 However, we also wanted to try using the images as input as it could
@@ -37,11 +38,11 @@ In the end we tried to use both.
 # Data Processing
 
 When using the raw data, it is a 2D array of floating point numbers
-this can be utilise easily as it can be treated similarly to a 1D image
+this can be utilised easily as it can be treated similarly to a 1D image
 so a convolutional neural network (CNN) can be used.
 
 Similarly, the images were 3D arrays so a 2D CNN can be used.
-we tried to simplify the data for both models by passing the a average pooling
+we tried to simplify the data for both models by passing them through average pooling
 and max pooling for numerical and image data respectively.
 
 # Model Building
@@ -58,7 +59,7 @@ through 2 dense layers. The same optimizer and loss functions were used.
 # Performance and conclusion
 
 In the end, the model did not perform to the expected accuracy
-, correctly classiflying only 60% of the given data for both
+, correctly classifying only 60% of the given data for both
 numerical and image datasets. The lack of training data available
 as the samples were all manually gathered as well as the short deadline
 resulted in our portion of the research to be scrapped from the final paper

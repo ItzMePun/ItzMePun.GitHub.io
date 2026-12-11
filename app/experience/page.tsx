@@ -1,14 +1,18 @@
 
+import type { Metadata } from "next";
 import { mono } from "@/app/ui/fonts";
 import { GetExperiences } from "@/lib/getExperience";
-import ExperienceCards from "@/app/ui/landing_page/experience-section/experience-cards";
 import Image from "next/image";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
+export const metadata: Metadata = {
+    title: "Experience",
+    description: "Internships and roles held by Pun Phanasomburna.",
+};
 
 export default async function Page() {
-    const allExperiences = await GetExperiences(10);
+    const allExperiences = await GetExperiences(Infinity);
 
     return (
         <main className= {`
@@ -17,90 +21,84 @@ export default async function Page() {
         no-scrollbar
     `}>
 
-    < section
+    <section
     className = {`
         w-full
         h-screen
-                
         p-20 pt-20
         bg-light-color-2
         flex
         items-center
     `}>
         <h1 className="text-5xl" >
-            See my professional experiences and the companies I've worked for
+            See my professional experiences and the companies I&apos;ve worked for
         </h1>
     </section>
 
-    < section className = {`
+    <section className = {`
         bg-light-color-1
-        p-15 sm:p-25
+        p-6 sm:p-15 md:p-25
         w-full
-        gap-4
         overflow-hidden
     `}>
         <div className={`
-            bg-light-color-1
             grid
             grid-cols-1
             gap-10
             w-full
         `}>
             {allExperiences.map((experience) => (
-                <div key= { experience.role } className = {`
+                <article key={`${experience.employer}-${experience.role}`} className={`
                     flex flex-col
                     w-full
-                    h-[20vw]
                     bg-light-color-2
                     rounded-3xl
-                `} >
+                    border-2
+                    overflow-hidden
+                `}>
                     <div className={`
                         text-xs
-                        border-2
-                        px-3 py-2
-                        rounded-t-3xl
-                        h-[20%]
+                        border-b-2
+                        px-4 py-2
                     `}>
-                    { String(experience.startDate) } - { String(experience.endDate) }
+                        {experience.startDate} - {experience.endDate}
                     </div>
                     <div className = {`
-                        text-xs
-                        flex flex-row
-                        border-2 border-t-0
-                        h-[80%]
-                        p-3
-                        gap-3
-                        rounded-b-3xl
+                        flex flex-col sm:flex-row
+                        p-4
+                        gap-4
                     `}>
                         <div className = {`
-                            h-full
-                            aspect-square 
-                            border-2 rounded-3xl 
-                            flex
-                            justify-center
-                            items-center
+                            w-24 sm:w-40
+                            shrink-0
+                            aspect-square
+                            border-2 rounded-3xl
                             overflow-hidden
                             relative
+                            bg-white
                         `}>
-                            <Image 
+                            <Image
                                 src={ experience.thumbnail }
-                                alt = { experience.employer }
+                                alt={ experience.employer }
                                 fill
                                 className = "object-contain"
                             />
                         </div>
                         <div className={`
-                            w-full p-3
+                            w-full
                             flex flex-col
-                            gap-2
+                            gap-1
                         `}>
-                            <p className="flex justify-start text-xl" > { String(experience.role) } </p>
-                            < Markdown remarkPlugins = { [remarkGfm]}>
-                                { experience.content }
-                            </Markdown>
+                            <h2 className="text-xl">{experience.role}</h2>
+                            <p className="text-sm opacity-80">{experience.employer}</p>
+                            <div className="markdown-body text-sm [&_h2]:text-base [&_h2]:pt-2">
+                                <Markdown remarkPlugins={[remarkGfm]}>
+                                    {experience.content}
+                                </Markdown>
+                            </div>
                         </div>
                     </div>
-                </div>
+                </article>
             ))}
         </div>
     </section>

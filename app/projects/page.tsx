@@ -1,8 +1,13 @@
 
+import type { Metadata } from "next";
 import { mono } from "@/app/ui/fonts";
 import { getAllProjects } from "@/lib/projects";
 import ProjectThumbnail from "@/app/ui/projects_page/project-thumbnail";
 
+export const metadata: Metadata = {
+    title: "Projects",
+    description: "Engineering, software and community projects by Pun Phanasomburna.",
+};
 
 export default async function Page() {
     const projects = await getAllProjects();
@@ -13,7 +18,6 @@ export default async function Page() {
         w-full
         no-scrollbar
     `}>
-        {/* <projectsHero /> */}
 
         <section
             className={`
@@ -27,7 +31,7 @@ export default async function Page() {
             `}
         >
             <h1 className="text-5xl">
-                Scroll down to see the list of projects I've completed so far
+                Scroll down to see the list of projects I&apos;ve completed so far
             </h1>
         </section>
 

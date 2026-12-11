@@ -19,6 +19,7 @@ export type ProjectProps = {
 	thumbnail: string;
 	summary: string;
 	pictures: string[];
+	featured?: number;
 	content: string;
 };
 

@@ -42,11 +42,11 @@ export default function ContactMeSection({ section_id, section_className }: Sect
                 "bg-light-color-2",
                 "flex flex-col"
             )}>
-                <div className="text-4xl"><b>Get in touch</b></div>
+                <h2 className="text-4xl font-bold">Get in touch</h2>
                 <div>
-                    I'm currently looking for work - specifically internship opportunities - 
+                    I&apos;m currently looking for work - specifically internship opportunities -
                     but if you have anything that you want to discuss do feel free to get in contact
-                    with my via my socials below or an email here
+                    with me via my socials below or an email here
                 </div>
                 <div className="flex flex-col gap-5">
                     {contactInfo.map((contact) => {
@@ -95,57 +95,62 @@ export default function ContactMeSection({ section_id, section_className }: Sect
                 >
                     <div className="flex gap-[5%] justify-around">
                         <div className="flex flex-col">
-                            <label>
+                            <label htmlFor="contact-firstname">
                                 First Name
                             </label>
                             <input 
                                 type="text"
                                 placeholder="John"
                                 name="firstname"
+                                id="contact-firstname"
                                 className="border p-2 rounded-lg"
                             />
                         </div>
                         <div className="flex flex-col w-full">
-                            <label>
+                            <label htmlFor="contact-lastname">
                                 Last Name
                             </label>
                             <input 
                                 type="text"
                                 placeholder="smith"
                                 name="lastname"
+                                id="contact-lastname"
                                 className="border p-2 rounded-lg"
                             />
                         </div>
                     </div>
                     <div className="flex flex-col">
-                        <label>
-                            Email
-                        </label>
+                        <label htmlFor="contact-email">
+                                Email
+                            </label>
                         <input 
                             type="email"
                             placeholder="yourname@mail.com"
                             name="email"
+                                id="contact-email"
                             className="border p-2 rounded-lg"
                         />
                     </div>
                     <div className="flex flex-col">
-                        <label>
-                            Phone number
-                        </label>
+                        <label htmlFor="contact-phone">
+                                Phone number
+                            </label>
                         <input 
                             type="tel"
                             placeholder="+1 (000) 000-0000"
                             name="phone"
+                                id="contact-phone"
                             className="border p-2 rounded-lg"
                         />
                     </div>
                     <div className="flex flex-col">
-                        <label>
-                            Message
-                        </label>
+                        <label htmlFor="contact-message">
+                                Message
+                            </label>
                         <textarea
                             placeholder="What are you interested in?"
                             name="message"
+                                id="contact-message"
                             className="border p-2 rounded-lg h-55"
                         />
                     </div>

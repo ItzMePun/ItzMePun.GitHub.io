@@ -25,14 +25,14 @@ export default function ProjectThumbnail({ slug, project, className }: ProjectTh
                 <div className="relative w-full overflow-hidden hover:overflow-hidden group h-fit">
                     <Link
                         key={project?.slug ?? slug}
-                        href={`/Projects/${project?.slug ?? slug}`}
+                        href={`/projects/${project?.slug ?? slug}`}
                         className="
                             text-2xl 
                             font-semibold
                             whitespace-nowrap 
                             pr-6 
                             group-hover:whitespace-normal 
-                            group-hover:warp-break-word
+                            group-hover:wrap-break-word
                         ">
                         {project?.name ?? slug}
                     </Link>
@@ -67,7 +67,7 @@ export default function ProjectThumbnail({ slug, project, className }: ProjectTh
 
                 <div className={`
                     mt-auto
-                    aspect-4/3 bord
+                    aspect-4/3
                     flex
                     items-center
                     justify-center

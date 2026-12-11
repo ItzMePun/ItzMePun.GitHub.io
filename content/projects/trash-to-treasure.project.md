@@ -1,7 +1,8 @@
 ---
 name: Trash to Treasure
-thumbnail: /project/trash_to_treasure/thumbnail.JPEG
+thumbnail: /project/trash_to_treasure/thumbnail.jpeg
 summary: In order to combat the large amounts of plastic waste generated, I built a machine to turn PET plastic bottles into filament for 3D printing in order to give the plastic a second use. This would allow me to print more creations while also decrease waste and spending on more filament.
+featured: 3
 pictures: /project/trash_to_treasure/
 ---
 # How it came to be
@@ -11,7 +12,7 @@ relatively quickly. After researching about filament to find what is the
 best option and general knowledge about filament to come to a conclusion 
 on what I should buy, I also came to a conclusion that filament was kinda expensive. 
 Living in Thailand, where single use plastic is a big issue that is not 
-really being addressed due to it's convenience and low costs, I thought 
+really being addressed due to its convenience and low costs, I thought 
 "why can't I just 3D print with this stuff", and so it began. 
 
 # Initial Planning

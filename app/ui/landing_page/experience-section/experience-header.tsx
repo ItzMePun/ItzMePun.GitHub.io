@@ -7,7 +7,7 @@ export default function ExperienceHeader() {
 		<div className="flex flex-col md:flex-row justify-between items-baseline">
 			<div className="flex justify-between items-baseline w-full">
 				<header className="text-3xl">
-					<h1>My Recent Experience</h1>
+					<h2>My Recent Experience</h2>
 				</header>
 				<div className="hidden md:flex">
 					<p>and</p>

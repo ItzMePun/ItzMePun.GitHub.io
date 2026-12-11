@@ -25,7 +25,7 @@ export default function PersonalHero({section_id, section_className}: SectionPro
                 leading-20
                 z-10
             ">
-                My more <br/>"Personal" moments
+                My more <br/>&ldquo;Personal&rdquo; moments
             </h1>
             <div className='
                 aspect-auto

@@ -3,21 +3,10 @@ import path from "node:path";
 import matter from "gray-matter";
 import { ProjectProps } from "@/lib/props";
 
-function resolveProjectFilename(project: string): string {
-	if (project.endsWith(".md")) return project;
-	if (project.endsWith(".project")) return `${project}.md`;
-	return `${project}.project.md`;
-}
-
-function filenameToSlug(filename: string): string {
-	if (filename.endsWith(".project.md")) {
-		return filename.slice(0, -".project.md".length);
-	}
-	if (filename.endsWith(".md")) {
-		return filename.slice(0, -".md".length);
-	}
-	return filename;
-}
+const PROJECTS_DIR = path.join(process.cwd(), "content", "projects");
+const PUBLIC_DIR = path.join(process.cwd(), "public");
+const PROJECT_SUFFIX = ".project.md";
+const IMAGE_EXTENSIONS = /\.(png|jpe?g|webp|gif|svg|avif)$/i;
 
 function normalizePictures(pictures: unknown): string[] {
 	if (Array.isArray(pictures)) {
@@ -34,53 +23,83 @@ function normalizePictures(pictures: unknown): string[] {
 	return [];
 }
 
-function buildProject(data: Record<string, unknown>, content: string, slug: string): ProjectProps {
+// An entry ending in "/" is a folder in public/: list its images (except the thumbnail).
+async function resolvePictures(entries: string[], thumbnail: string): Promise<string[]> {
+	const resolved = await Promise.all(
+		entries.map(async (entry) => {
+			if (!entry.endsWith("/")) return [entry];
+			try {
+				const files = await fs.readdir(path.join(PUBLIC_DIR, entry));
+				return files
+					.filter((file) => IMAGE_EXTENSIONS.test(file))
+					.sort()
+					.map((file) => `${entry}${file}`);
+			} catch {
+				return [];
+			}
+		})
+	);
+	return resolved.flat().filter((picture) => picture !== thumbnail);
+}
+
+// Returns the path if the file exists in public/, else "" (so pages can skip the image).
+async function existingPublicFile(publicPath: string): Promise<string> {
+	if (!publicPath) return "";
+	try {
+		await fs.access(path.join(PUBLIC_DIR, publicPath));
+		return publicPath;
+	} catch {
+		return "";
+	}
+}
+
+async function readProject(slug: string): Promise<ProjectProps> {
+	const fileContent = await fs.readFile(path.join(PROJECTS_DIR, `${slug}${PROJECT_SUFFIX}`), "utf8");
+	const { data, content } = matter(fileContent);
+	const thumbnail = await existingPublicFile(String(data["thumbnail"] ?? ""));
+	const featured = Number(data["featured"]);
+
 	return {
 		slug,
 		name: String(data["name"]),
-		thumbnail: String(data["thumbnail"]),
+		thumbnail,
 		summary: String(data["summary"]),
-		pictures: normalizePictures(data["pictures"]),
+		pictures: await resolvePictures(normalizePictures(data["pictures"]), thumbnail),
+		featured: Number.isFinite(featured) && featured > 0 ? featured : undefined,
 		content,
 	};
 }
 
-export async function getProjectByName(project: string): Promise<ProjectProps | null> {
-	const projectsPath = path.join(process.cwd(), "content", "projects");
-	const filename = resolveProjectFilename(project);
-	const slug = filenameToSlug(filename);
-	const filePath = path.join(projectsPath, filename);
+export async function getProjectSlugs(): Promise<string[]> {
+	const files = await fs.readdir(PROJECTS_DIR);
+	return files
+		.filter((file) => file.endsWith(PROJECT_SUFFIX))
+		.map((file) => file.slice(0, -PROJECT_SUFFIX.length));
+}
 
+export async function getProjectByName(slug: string): Promise<ProjectProps | null> {
 	try {
-		const fileContent = await fs.readFile(filePath, "utf8");
-		const { data, content } = matter(fileContent);
-
-		return buildProject(data, content, slug);
+		return await readProject(slug);
 	} catch (error) {
-		console.error(`Error reading project file: ${filePath}`, error);
+		console.error(`Error reading project: ${slug}`, error);
 		return null;
 	}
 }
 
 export async function getAllProjects(): Promise<ProjectProps[]> {
-	const projectsPath = path.join(process.cwd(), "content", "projects");
 	try {
-		const files = await fs.readdir(projectsPath);
-		const projects = await Promise.all(
-			files
-				.filter((file) => file.endsWith(".project.md"))
-				.map(async (file) => {
-					const slug = filenameToSlug(file);
-					const filePath = path.join(projectsPath, file);
-					const fileContent = await fs.readFile(filePath, "utf8");
-					const { data, content } = matter(fileContent);
-					return buildProject(data, content, slug);
-				})
-		);
-
-		return projects;
+		const slugs = await getProjectSlugs();
+		return await Promise.all(slugs.map(readProject));
 	} catch (error) {
-		console.error("Error reading project file:", error);
+		console.error("Error reading projects:", error);
 		return [];
 	}
+}
+
+// Projects with `featured: <n>` in their frontmatter, in that order.
+export async function getFeaturedProjects(): Promise<ProjectProps[]> {
+	const projects = await getAllProjects();
+	return projects
+		.filter((project) => project.featured !== undefined)
+		.sort((a, b) => (a.featured ?? 0) - (b.featured ?? 0));
 }

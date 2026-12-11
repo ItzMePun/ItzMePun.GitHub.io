@@ -1,7 +1,7 @@
 ---
 name: Bamboo Project
-thumbnail: /project/bamboo_project/thumbnail.JPG
-summary: I, along with my friends, founded the student service organisation the Bamboo Project. The Bamboo Project's aim is to promote recycling and make it easier around school. We also aim to raise awarenes through social media and partner with local organisations to further our cause.
+thumbnail: /project/bamboo_project/thumbnail.jpg
+summary: I, along with my friends, founded the student service organisation the Bamboo Project. The Bamboo Project's aim is to promote recycling and make it easier around school. We also aim to raise awareness through social media and partner with local organisations to further our cause.
 pictures: /project/bamboo_project/
 ---
 
@@ -9,7 +9,7 @@ pictures: /project/bamboo_project/
 
 The Bamboo Project is a student led organization aimed at raising
 awareness on recycling and how to be more environmentally friendly
-is an easy way in our everyday lives. We try to educate the community
+in an easy way in our everyday lives. We try to educate the community
 on how we could all become more environmentally friendly through our
 social media platform and by partnering with local companies and organizations
 to push our cause further.
@@ -21,10 +21,10 @@ and running events such as food sales which were fund raisers.
 
 # What did we achieve?
 
-We initially planed to hold a canal clean up with the organization
+We initially planned to hold a canal clean up with the organization
 Terracycle Thai Foundation. However, due to the insufficient number
 of people we managed to recruit and the hurdle of paperwork related
-to the schools health and safety regualtions for field trips, the plan
+to the school's health and safety regulations for field trips, the plan
 sadly did not come to fruition.
 
 Despite that failure, we shifted our aim with the funds we had to partner
@@ -38,7 +38,7 @@ Through the two years of the project, despite many setbacks that
 led to us not being able to fulfill our original goal to the degree
 we had hoped, I feel that the impact we did make was at least a positive
 one and in the direction we aimed for. Through this project, I have learnt
-many skills such as to research and summarize a topic as well as t how to
+many skills such as to research and summarize a topic as well as how to
 contact other organizations formally. I really am grateful for the opportunities
 we did have to do this.
 Moving into the future, we decided to hand down the project to the next generation. 

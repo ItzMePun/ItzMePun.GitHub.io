@@ -1,7 +1,7 @@
 ---
 name: Tetris Project
 thumbnail: /project/tetris/thumbnail.png
-summary: As part of my goal to improve and expand my coding abilities I built the retro game Tetris using python and the pygame library. This project has greatly helped me improve my coding and planning abilites to abstract a project into smaller parts.
+summary: As part of my goal to improve and expand my coding abilities I built the retro game Tetris using python and the pygame library. This project has greatly helped me improve my coding and planning abilities to abstract a project into smaller parts.
 pictures: /project/tetris/
 ---
 # Starting Point
@@ -34,4 +34,4 @@ game that is still missing parts of it, I deem the project to be at least
 a half success in that it helped me progress forwards with my coding abilities 
 and also my problem solving skills. I was able to learn how to adapt to the 
 limited resources I had and work off of them to produce a result. The project 
-can be seen on my <a href="https://github.com/ItzMePun">GitHub</a> along with my other projects.
+can be seen on my [GitHub](https://github.com/ItzMePun) along with my other projects.

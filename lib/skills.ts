@@ -1,6 +1,6 @@
 
 export const mySkills = [
-    {name: "Rearching", icon: "/profile/skills/research-icon.svg"},
+    {name: "Researching", icon: "/profile/skills/research-icon.svg"},
     {name: "Problem Solving", icon: "/profile/skills/problem-solving-icon.png"},
     {name: "Python", icon: "/profile/skills/python-icon.svg"},
     {name: "C++", icon: "/profile/skills/c++-icon.svg"},

@@ -23,9 +23,9 @@ export default function SkillsSection({ section_id, section_className}: SectionP
                     pb-15
                     gap-5
                 `}>
-                <h1>
+                <h2>
                     My Skills
-                </h1>
+                </h2>
                 <MagnifyingGlassIcon className="h-12 aspect-square"/>
             </div>
             
@@ -41,9 +41,9 @@ export default function SkillsSection({ section_id, section_className}: SectionP
                         py-15
                         gap-5
                     `}>
-                        <h1>
+                        <h2>
                             Currently Learning
-                        </h1>
+                        </h2>
                         <MagnifyingGlassIcon className="h-12 aspect-square"/>
                     </div>
                     <SkillsCards skillsList={learningSkills} className="grid grid-cols-5 gap-4 h-fit"/>

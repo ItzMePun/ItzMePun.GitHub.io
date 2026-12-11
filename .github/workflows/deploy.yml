@@ -41,7 +41,13 @@ jobs:
           cache: 'pnpm'
 
       - name: Install dependencies
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
+
+      - name: Check image paths match files exactly (case-sensitive)
+        run: pnpm run check:assets
+
+      - name: Lint
+        run: pnpm run lint
 
       - name: Setup Pages
         id: setup_pages

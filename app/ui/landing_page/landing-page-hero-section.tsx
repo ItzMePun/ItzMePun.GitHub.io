@@ -1,50 +1,59 @@
 
+import Link from "next/link";
 import { SectionProps } from "@/lib/props";
+import { NavLinks } from "@/lib/links";
 
 export default function LandingPageHeroSection({section_id, section_className}: SectionProps) {
     return (
-        <section 
+        <section
             id={section_id}
             className={`
                 bg-light-color-1
                 h-dvh w-full
-                flex justify-around 
+                flex justify-around
                 px-9 py-7
                 md:px-15
                 pt-[calc(var(--navbar-height)+2rem)]
-                ${section_className}
+                ${section_className ?? ''}
         `}>
 
             {/* Left side - name and stuff */}
             <div className={`
-                bg-amber
                 text-dark-color-1
                 w-full md:w-[70%]
                 flex flex-col justify-center
                 gap-15
             `}>
-                
+
                 {/* Name Plate */}
-                <div className="text-6xl flex flex-row md:flex-col gap-5 md:gap-0">
-                    <h1 className="">Pun <span className="hidden md:inline-flex">Phanasomburna</span></h1>
-                    <h1 className="flex md:hidden"> - </h1>
-                    <h1 className="">ปัณณ์ <span className="hidden md:inline-flex">พรรณสมบูรณ์</span></h1>
-                </div>
+                <h1 className="text-6xl flex flex-row md:flex-col gap-5 md:gap-0">
+                    <span>Pun <span className="hidden md:inline-flex">Phanasomburna</span></span>
+                    <span className="flex md:hidden" aria-hidden="true"> - </span>
+                    <span lang="th">ปัณณ์ <span className="hidden md:inline-flex">พรรณสมบูรณ์</span></span>
+                </h1>
 
                 {/* Others */}
                 <div className="text-2xl flex flex-col gap-10 py-5">
-                    
+
                     {/* Learn more */}
                     <div className="pl-10 -rotate-3">
-                        <p className="border bg-contrast-color w-fit px-3 py-2 rounded-lg">Learn more about me</p>
+                        <Link
+                            href="/#about"
+                            className="block border bg-contrast-color w-fit px-3 py-2 rounded-lg transition-transform hover:-translate-y-0.5 active:translate-y-0"
+                        >
+                            Learn more about me
+                        </Link>
                     </div>
 
                     {/* Or projects */}
                     <div className="flex justify-end items-center rotate-[5deg] gap-4 pr-10">
                         <p>or my</p>
-                        <div className="bg-contrast-color p-2 rounded-md">
-                            <p>Projects</p>
-                        </div>
+                        <Link
+                            href={NavLinks.projects.href}
+                            className="bg-contrast-color p-2 rounded-md transition-transform hover:-translate-y-0.5 active:translate-y-0"
+                        >
+                            Projects
+                        </Link>
                     </div>
                 </div>
             </div>

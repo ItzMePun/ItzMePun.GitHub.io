@@ -8,4 +8,4 @@ thumbnail: /profile/experience/trinity_logo.png
 ---
 
 ## Description
-Designed, built and tested software to predict market movements using data from Yahoo Finance Shadowed lead market analyst Attend weekly meetings between departments
+Designed, built and tested software to predict market movements using data from Yahoo Finance. Shadowed the lead market analyst and attended weekly meetings between departments.

@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import matter from 'gray-matter';
 
-interface Experience {
+export interface Experience {
     role: string;
     employer: string;
     startDate: string;
@@ -10,18 +10,21 @@ interface Experience {
     summary: string;
     thumbnail: string;
     content: string;
-    [key: string]: any;
+}
+
+function formatDate(dateString: string): string {
+    if (dateString === 'current') return 'Current';
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-GB', { year: 'numeric', month: 'short' });
+}
+
+function sortKey(endDate: string): number {
+    return endDate === 'current' ? Date.now() : new Date(endDate).getTime();
 }
 
 export async function GetExperiences(limit = 3): Promise<Experience[]> {
     const experiencePath = path.join(process.cwd(), "content", "profile", "experience");
-    
-    const formatDate = (dateString: string): string => {
-        if (dateString === 'current') return 'Current';
-        const date = new Date(dateString);
-        return date.toLocaleDateString('en-UK', { year: 'numeric', month: 'short' });
-    };
-    
+
     try {
         const files = await fs.readdir(experiencePath);
 
@@ -29,36 +32,34 @@ export async function GetExperiences(limit = 3): Promise<Experience[]> {
             files
                 .filter(file => file.endsWith('.md'))
                 .map(async (file) => {
-                    const filePath = path.join(experiencePath, file);
-                    const fileContent = await fs.readFile(filePath, 'utf8');
+                    const fileContent = await fs.readFile(path.join(experiencePath, file), 'utf8');
                     const { data, content } = matter(fileContent);
-                    
+                    // gray-matter turns unquoted YAML dates into Date objects
+                    const start = data['startDate'] instanceof Date ? data['startDate'].toISOString() : String(data['startDate']);
+                    const end = data['endDate'] instanceof Date ? data['endDate'].toISOString() : String(data['endDate']);
+
                     return {
-                        role: data['role'],
-                        employer: data['employer'],
-                        summary: data['summary'],
-                        thumbnail: data['thumbnail'],
-                        startDate: formatDate(data['startDate']),
-                        endDate: formatDate(data['endDate']),
-                        content,
-                        _sortDate: data['endDate'] === 'current' ? Date.now() : new Date(data['endDate']).getTime()
+                        experience: {
+                            role: String(data['role']),
+                            employer: String(data['employer']),
+                            summary: String(data['summary']),
+                            thumbnail: String(data['thumbnail']),
+                            startDate: formatDate(start),
+                            endDate: formatDate(end),
+                            content,
+                        },
+                        sortDate: sortKey(end),
                     };
                 })
         );
 
-        // console.log(experiences);
-        
-        // Sort by end-date (newest first) and get the limit
-        const recentExperiences = experiences
-            .sort((a, b) => b._sortDate - a._sortDate)
+        // Newest end date first
+        return experiences
+            .sort((a, b) => b.sortDate - a.sortDate)
             .slice(0, limit)
-            .map(({ _sortDate, ...rest }) => rest); // Remove the computed sort field
-        
-        console.log(recentExperiences);
-
-        return recentExperiences;
+            .map(({ experience }) => experience);
     } catch (error) {
-         console.error('Error reading experiences:', error);
+        console.error('Error reading experiences:', error);
         return [];
     }
 }

@@ -6,7 +6,9 @@
 		"dev": "next dev",
 		"build": "next build",
 		"start": "next start",
-		"lint": "eslint"
+		"lint": "eslint",
+		"check:assets": "node scripts/check-asset-paths.mjs",
+		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {
 		"@headlessui/react": "^2.2.9",
@@ -18,7 +20,6 @@
 		"react-dom": "19.2.3",
 		"react-icons": "^5.5.0",
 		"react-markdown": "^10.1.0",
-		"react-textfit": "^1.1.1",
 		"remark-gfm": "^4.0.1"
 	},
 	"devDependencies": {

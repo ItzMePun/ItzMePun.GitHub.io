@@ -1,13 +1,10 @@
 
 import Image from "next/image";
-import { GetExperiences } from "@/lib/getExperience";
+import type { Experience } from "@/lib/getExperience";
 
-
-
-export default async function ExperienceCards({ experience }) {
-    console.log("ExperienceCards received:", experience);
+export default function ExperienceCards({ experience }: { experience: Experience }) {
     return (
-            <div key={experience.role} className={`
+            <div className={`
                 flex flex-col
                 w-[80%] md:w-[33%]
                 bg-light-color-1
@@ -19,7 +16,7 @@ export default async function ExperienceCards({ experience }) {
                     px-3 py-2
                     rounded-t-3xl
                 `}>
-                    {String(experience.startDate)} - {String(experience.endDate)}
+                    {experience.startDate} - {experience.endDate}
                 </div>
                 <div className={`
                     text-xs
@@ -30,19 +27,19 @@ export default async function ExperienceCards({ experience }) {
                     gap-3
                     rounded-b-3xl
                 `}>
-                    <p className="flex justify-end">{String(experience.role)}</p>
-                    <p className="flex justify-end">{String(experience.summary)}</p>
+                    <p className="flex justify-end">{experience.role}</p>
+                    <p className="flex justify-end">{experience.summary}</p>
                     <div className={`
                         w-[70%]
-                        aspect-square 
-                        border-2 rounded-3xl 
+                        aspect-square
+                        border-2 rounded-3xl
                         flex
                         justify-center
                         items-center
                         overflow-hidden
                         relative
                     `}>
-                        <Image 
+                        <Image
                             src={experience.thumbnail}
                             alt={experience.employer}
                             fill

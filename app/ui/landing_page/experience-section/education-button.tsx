@@ -13,7 +13,7 @@ function EducationButtonBody({
 		flex flex-col 
 		border p-3 
 		rounded-lg 
-    bg-gray-200
+    bg-light-color-1
 	`;
 
   return (
@@ -33,12 +33,12 @@ function EducationButtonBody({
         <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* High school */}
           <div className={educationCardClassNames}>
-            <h1>
+            <h3>
               <span>High school: </span>
               <span>Bangkok Prep</span>
-            </h1>
+            </h3>
             <div>
-              <h2>A Levels:</h2>
+              <h4>A Levels:</h4>
               <ul className="px-2 rounded">
                 <li>Maths: A*</li>
                 <li>Physics: A</li>
@@ -46,7 +46,7 @@ function EducationButtonBody({
               </ul>
             </div>
             <div>
-              <h2>IGCSEs:</h2>
+              <h4>IGCSEs:</h4>
               <p>6 A* (or equivalent)</p>
             </div>
           </div>
@@ -65,7 +65,7 @@ function EducationButtonBody({
 
           {/* Uni */}
           <div className={educationCardClassNames}>
-            <h1>University of Nottingham</h1>
+            <h3>University of Nottingham</h3>
             <p>Electronic and Computer Engineering</p>
           </div>
         </div>

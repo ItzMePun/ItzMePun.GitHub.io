@@ -2,9 +2,20 @@ import NavBar from "@/app/ui/nav/navbar";
 import type { Metadata } from "next";
 import "./globals.css";
 
+import { SITE_URL } from "@/lib/site";
+
 export const metadata: Metadata = {
-	title: "Pun Phanasomburna",
-	description: "Pun's Portfolio Web App",
+	metadataBase: new URL(SITE_URL),
+	title: {
+		default: "Pun Phanasomburna",
+		template: "%s | Pun Phanasomburna",
+	},
+	description: "Portfolio of Pun Phanasomburna, Electronic and Computer Engineering student at the University of Nottingham: projects, experience and contact.",
+	openGraph: {
+		type: "website",
+		siteName: "Pun Phanasomburna",
+		url: SITE_URL,
+	},
 };
 
 export default async function RootLayout({
