@@ -8,4 +8,4 @@ thumbnail: /profile/experience/uonracingteam_logo.jpg
 ---
 
 ## Description
-something about what i did...
+I'll get to it.

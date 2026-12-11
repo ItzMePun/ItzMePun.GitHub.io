@@ -3,6 +3,7 @@ import path from "node:path";
 import matter from 'gray-matter';
 
 export interface Experience {
+    slug: string;
     role: string;
     employer: string;
     startDate: string;
@@ -40,6 +41,7 @@ export async function GetExperiences(limit = 3): Promise<Experience[]> {
 
                     return {
                         experience: {
+                            slug: file.slice(0, -'.md'.length),
                             role: String(data['role']),
                             employer: String(data['employer']),
                             summary: String(data['summary']),

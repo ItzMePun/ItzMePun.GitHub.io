@@ -1,4 +1,4 @@
-
+import ClassicGate from "@/app/ui/desk/classic-gate";
 import type { Metadata } from "next";
 import { mono } from "@/app/ui/fonts";
 import { getAllProjects } from "@/lib/projects";
@@ -13,7 +13,7 @@ export default async function Page() {
     const projects = await getAllProjects();
 
     return (
-    <main className={`
+    <ClassicGate><main className={`
         ${mono.className}
         w-full
         no-scrollbar
@@ -53,6 +53,6 @@ export default async function Page() {
             ))}
         </section>
 
-    </main>
+    </main></ClassicGate>
     );
 }

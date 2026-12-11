@@ -95,13 +95,20 @@ pnpm check:assets # exact-case image path check (same as CI)
 - 🟡 Deferred by Pun: headshot, write-ups (charging trolley, pulse oximeter, Formula Student), Personal sections.
   Open choices: contrast palette (suggestions shown 2026-12-11), navbar on phones, contact form service. See 🙋 items in [TODO.md](TODO.md).
 
-## Redesign prototype (branch `prototype`, started 2026-12-11)
+## Redesign: Desk OS (branch `prototype`, 2026-12-11)
 
-Pun picked favourite sites (Dennis Snellenberg, Josh Comeau, Lynn Fisher, Jesse Zhou, Henry Heffernan, Maggie Appleton,
-Andy Matuschak, Low-tech Magazine, Lee Robinson). The `prototype` branch turns the home page into a switcher between
-design directions: `/?variant=studio|garden|desk|plain|current` (arrow keys or the bottom bar). Code: `app/ui/prototype/`.
-Throwaway: never merge that folder to `main`; fold the winning direction in properly. Pushing `prototype` does not deploy
-(the workflow only runs on `main`).
+Pun picked the **Desk OS** direction (a retro desktop; after henryheffernan.com, lynnandtonic.com, jesse-zhou.com).
+On `prototype` the home page `/` is the Desk OS (`app/ui/desk/`). Desktop icons reuse the hand-drawn nav buttons.
+Windows read the same markdown: projects (`content/projects`), experience (`content/profile/experience`, one window
+per file), personal (`content/personal/hobbies/*.md`, `order:` in frontmatter; placeholders say "I'll get to it.").
+
+- **Old site** moved to `/classic` (plus `/projects`, `/experience`, `/personal`), reached from the faint lock icon in
+  the menu bar with a password (`password` for now; hash in `app/ui/desk/archive.ts`). GitHub Pages is static, so this
+  only hides the pages: anyone reading the JS can get in. Project detail pages `/projects/<slug>` stay public.
+- **Branches:** `archive/current-site` = `main` before the redesign (pushed). `archive/prototype-variants` = the four
+  directions (studio/garden/desk/plain) with the switcher (local only, as Pun asked).
+- Not merged to `main` yet: Pun reviews first. Pushing `prototype` does not deploy.
+- Idea for later: put the OS on the monitor of a 3D desk (needs a model + three.js).
 
 ## Working agreements
 

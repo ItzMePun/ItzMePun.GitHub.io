@@ -1,3 +1,4 @@
+import ClassicGate from "@/app/ui/desk/classic-gate";
 import { mono } from '@/app/ui/fonts';
 import PersonalHero from '@/app/ui/personal/personal-hero';
 import VolleyballSection from '@/app/ui/personal/volleyball';
@@ -13,9 +14,9 @@ export const metadata: Metadata = {
 
 export default async function Page() {
     return (
-        <main className={`${mono.className}`}>
+        <ClassicGate><main className={`${mono.className}`}>
             <PersonalHero section_id='Hero'/>
             <VolleyballSection section_id='volleyball'/>
-        </main>
+        </main></ClassicGate>
     );
 }

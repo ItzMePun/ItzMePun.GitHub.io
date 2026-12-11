@@ -1,0 +1,12 @@
+/* Desk OS: windows pop open, boot lines appear one by one */
+@keyframes desk-pop-in { from { transform: scale(0.92); opacity: 0; } to { transform: none; opacity: 1; } }
+.desk-pop { animation: desk-pop-in 0.18s steps(3) both; }
+@keyframes desk-boot-in { from { opacity: 0; } to { opacity: 1; } }
+.desk-boot { animation: desk-boot-in 0.01s both; }
+.desk-prose h1 { font-size: 1.3rem; margin-top: 1rem; }
+.desk-prose h2, .desk-prose h3 { font-size: 1.1rem; }
+.desk-prose a { color: #1f5fbf; }
+
+@media (prefers-reduced-motion: reduce) {
+	.desk-pop, .desk-boot { animation: none; }
+}

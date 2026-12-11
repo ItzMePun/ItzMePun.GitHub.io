@@ -8,7 +8,7 @@ const PUBLIC_DIR = path.join(process.cwd(), "public");
 const PROJECT_SUFFIX = ".project.md";
 const IMAGE_EXTENSIONS = /\.(png|jpe?g|webp|gif|svg|avif)$/i;
 
-function normalizePictures(pictures: unknown): string[] {
+export function normalizePictures(pictures: unknown): string[] {
 	if (Array.isArray(pictures)) {
 		return pictures.map((item) => String(item)).filter(Boolean);
 	}
@@ -24,7 +24,7 @@ function normalizePictures(pictures: unknown): string[] {
 }
 
 // An entry ending in "/" is a folder in public/: list its images (except the thumbnail).
-async function resolvePictures(entries: string[], thumbnail: string): Promise<string[]> {
+export async function resolvePictures(entries: string[], thumbnail: string): Promise<string[]> {
 	const resolved = await Promise.all(
 		entries.map(async (entry) => {
 			if (!entry.endsWith("/")) return [entry];
@@ -43,7 +43,7 @@ async function resolvePictures(entries: string[], thumbnail: string): Promise<st
 }
 
 // Returns the path if the file exists in public/, else "" (so pages can skip the image).
-async function existingPublicFile(publicPath: string): Promise<string> {
+export async function existingPublicFile(publicPath: string): Promise<string> {
 	if (!publicPath) return "";
 	try {
 		await fs.access(path.join(PUBLIC_DIR, publicPath));

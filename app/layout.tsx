@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import NavBar from "@/app/ui/nav/navbar";
-import NotOnHome from "@/app/ui/prototype/not-on-home";
+import NotOnHome from "@/app/ui/nav/not-on-home";
 import "./globals.css";
 
 import { SITE_URL } from "@/lib/site";

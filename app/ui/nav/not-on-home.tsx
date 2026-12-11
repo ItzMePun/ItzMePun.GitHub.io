@@ -1,5 +1,5 @@
 "use client";
-// PROTOTYPE: the home page variants bring their own navigation, so the site navbar is skipped there.
+// The home page is the Desk OS, which has its own menu bar, so the classic navbar is skipped there.
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 

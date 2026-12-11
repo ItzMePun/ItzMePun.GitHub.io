@@ -38,7 +38,7 @@ export default function LandingPageHeroSection({section_id, section_className}: 
                     {/* Learn more */}
                     <div className="pl-10 -rotate-3">
                         <Link
-                            href="/#about"
+                            href="/classic/#about"
                             className="block border bg-contrast-color w-fit px-3 py-2 rounded-lg transition-transform hover:-translate-y-0.5 active:translate-y-0"
                         >
                             Learn more about me
