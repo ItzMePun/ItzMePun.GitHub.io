@@ -25,7 +25,11 @@ export default async function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang="en">
+		<html lang="en" suppressHydrationWarning>
+			<head>
+				{/* Apply a saved Desk OS theme before first paint, so dark mode doesn't flash light. */}
+				<script dangerouslySetInnerHTML={{ __html: "try{var t=localStorage.getItem('desk-theme');if(t==='light'||t==='dark')document.documentElement.dataset.deskTheme=t}catch(e){}" }} />
+			</head>
 			<body
 				className={`antialiased`}
 			>

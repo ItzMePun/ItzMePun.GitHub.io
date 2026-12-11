@@ -19,7 +19,7 @@ export default function NotFound() {
 				</div>
 			</div>
 			<div className="mt-6 flex justify-end">
-				<Link href="/" className="border-2 border-[#1d1d1d] bg-[#ece6d6] px-4 py-1 shadow-[2px_2px_0_#1d1d1d] hover:bg-[#1f5fbf] hover:text-white active:translate-x-px active:translate-y-px active:shadow-none">
+				<Link href="/" className="border-2 border-(--desk-ink) bg-(--desk-window) px-4 py-1 shadow-[2px_2px_0_var(--desk-line)] hover:bg-(--desk-accent) hover:text-white active:translate-x-px active:translate-y-px active:shadow-none">
 					Back to desktop
 				</Link>
 			</div>

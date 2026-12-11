@@ -1,3 +1,30 @@
+/* Desk OS colours. Light by default; dark follows the system unless the visitor picks one with the
+   top-bar toggle, which sets <html data-desk-theme> (see theme-toggle.tsx and the script in app/layout.tsx). */
+:root {
+	--desk-bg: #2a6f6b;
+	--desk-window: #ece6d6;
+	--desk-ink: #1d1d1d;
+	--desk-line: #1d1d1d;
+	--desk-accent: #1f5fbf;
+	--desk-thumb: #ddd6c4;
+	--desk-input: #ffffff;
+	--desk-error: #b3261e;
+	--desk-link: #1f5fbf;
+	--desk-code: #1d1d1d;
+}
+@media (prefers-color-scheme: dark) {
+	:root:not([data-desk-theme="light"]) .desk-logo { filter: invert(1); }
+	:root:not([data-desk-theme="light"]) {
+		--desk-bg: #0f2b29; --desk-window: #22262b; --desk-ink: #e9e4d6; --desk-line: #000000; --desk-accent: #2d5fae;
+		--desk-thumb: #343940; --desk-input: #15181b; --desk-error: #ff8a80; --desk-link: #8fb6ff; --desk-code: #101214;
+	}
+}
+:root[data-desk-theme="dark"] .desk-logo { filter: invert(1); }
+:root[data-desk-theme="dark"] {
+	--desk-bg: #0f2b29; --desk-window: #22262b; --desk-ink: #e9e4d6; --desk-line: #000000; --desk-accent: #2d5fae;
+	--desk-thumb: #343940; --desk-input: #15181b; --desk-error: #ff8a80; --desk-link: #8fb6ff; --desk-code: #101214;
+}
+
 /* Desk OS: windows pop open, boot lines appear one by one */
 @keyframes desk-pop-in { from { transform: scale(0.92); opacity: 0; } to { transform: none; opacity: 1; } }
 .desk-pop { animation: desk-pop-in 0.18s steps(3) both; }
@@ -5,14 +32,14 @@
 .desk-boot { animation: desk-boot-in 0.01s both; }
 .desk-prose h1 { font-size: 1.3rem; margin-top: 1rem; }
 .desk-prose h2, .desk-prose h3 { font-size: 1.1rem; }
-.desk-prose a { color: #1f5fbf; }
+.desk-prose a { color: var(--desk-link); }
 
 @media (prefers-reduced-motion: reduce) {
 	.desk-pop, .desk-boot { animation: none; }
 }
 
 /* Markdown extras in Desk OS colours, so they never pick up the old site's palette (which flips in dark mode) */
-.desk-prose blockquote { border-left-color: #1f5fbf; background: #ddd6c4; color: #1d1d1d; }
-.desk-prose code, .desk-prose pre { background: #1d1d1d; color: #ece6d6; }
+.desk-prose blockquote { border-left-color: var(--desk-accent); background: var(--desk-thumb); color: var(--desk-ink); }
+.desk-prose code, .desk-prose pre { background: var(--desk-code); color: #ece6d6; }
 .desk-prose pre code { background: transparent; }
-.desk-prose th, .desk-prose td { border-color: #1d1d1d55; }
+.desk-prose th, .desk-prose td { border-color: color-mix(in srgb, var(--desk-ink) 35%, transparent); }

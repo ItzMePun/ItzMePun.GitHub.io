@@ -4,7 +4,6 @@ import { getAllProjects } from "@/lib/projects";
 import { GetExperiences } from "@/lib/getExperience";
 import { getPersonalEntries } from "@/lib/personal";
 import Desk from "@/app/ui/desk/desk";
-import "@/app/ui/desk/desk.css";
 
 export default async function Page() {
 	const [profile, projects, experiences, personal] = await Promise.all([

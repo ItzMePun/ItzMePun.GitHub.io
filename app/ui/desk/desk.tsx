@@ -10,6 +10,8 @@ import type { PersonalEntry } from "@/lib/personal";
 import { contactInfo } from "@/lib/contact-info";
 import { NavLinks } from "@/lib/links";
 import { deskMono, deskPixel } from "./fonts";
+import ThemeToggle from "./theme-toggle";
+import "./desk.css";
 import { ARCHIVE_HASH, ARCHIVE_KEY, ARCHIVE_URL, sha256 } from "./archive";
 
 type Props = { about: string; resume: string; projects: ProjectProps[]; experiences: Experience[]; personal: PersonalEntry[] };
@@ -25,10 +27,10 @@ const ROLE = "Electronic & Computer Engineering student, University of Nottingha
 
 // Pixel icons for apps that have no hand-drawn button yet.
 const PIXEL = {
-	chip: <><rect x="6" y="6" width="12" height="12" fill="#2f4f4f" stroke="#1d1d1d" strokeWidth="1.2" /><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3" stroke="#1d1d1d" /></>,
+	chip: <><rect x="6" y="6" width="12" height="12" fill="#5b8a8a" stroke="#1d1d1d" strokeWidth="1.2" /><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3" stroke="#1d1d1d" /></>,
 	pdf: <><path d="M6 3h9l4 4v14H6Z" fill="#fff" stroke="#1d1d1d" strokeWidth="1.2" /><rect x="8" y="12" width="9" height="5" fill="#d94a3a" /></>,
-	lock: <><rect x="5" y="11" width="14" height="10" fill="#ece6d6" stroke="#1d1d1d" strokeWidth="1.2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#1d1d1d" strokeWidth="1.5" /></>,
-	todo: <><rect x="4" y="4" width="16" height="16" fill="#ece6d6" stroke="#1d1d1d" strokeWidth="1.2" strokeDasharray="2 2" /><path d="M8 16 16 8M10 8h6v6" fill="none" stroke="#1d1d1d" strokeWidth="1.2" /></>,
+	lock: <><rect x="5" y="11" width="14" height="10" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" strokeWidth="1.5" /></>,
+	todo: <><rect x="4" y="4" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.2" strokeDasharray="2 2" /><path d="M8 16 16 8M10 8h6v6" fill="none" stroke="currentColor" strokeWidth="1.2" /></>,
 };
 function AppIcon({ src, pixel }: { src?: string; pixel?: keyof typeof PIXEL }) {
 	return src ? (
@@ -41,7 +43,7 @@ function AppIcon({ src, pixel }: { src?: string; pixel?: keyof typeof PIXEL }) {
 
 function Thumb({ src }: { src: string }) {
 	return (
-		<span className="block h-16 w-16 overflow-hidden border border-[#1d1d1d] bg-[#ddd6c4] group-hover:outline group-hover:outline-2 group-hover:outline-[#1f5fbf]">
+		<span className="block h-16 w-16 overflow-hidden border border-(--desk-ink) bg-(--desk-thumb) group-hover:outline group-hover:outline-2 group-hover:outline-(--desk-accent)">
 			{src ? (
 				// eslint-disable-next-line @next/next/no-img-element
 				<img src={src} alt="" className="h-full w-full object-cover" />
@@ -71,15 +73,15 @@ function ArchiveLogin() {
 		<form onSubmit={submit} className="relative space-y-3">
 			{/* Sticky note: the password is meant to be easy to find */}
 			<p aria-label="Sticky note: password is password"
-				className={`${deskPixel.className} absolute -right-1 top-0 rotate-6 bg-[#ffe873] px-3 pb-3 pt-2 text-xl leading-none shadow-[2px_3px_0_#0003] [clip-path:polygon(0_0,100%_0,100%_85%,88%_100%,0_100%)]`}>
+				className={`${deskPixel.className} absolute -right-1 top-0 rotate-6 bg-[#ffe873] px-3 text-[#1d1d1d] pb-3 pt-2 text-xl leading-none shadow-[2px_3px_0_#0003] [clip-path:polygon(0_0,100%_0,100%_85%,88%_100%,0_100%)]`}>
 				password:<br />password
 			</p>
 			<p className="pr-24">This folder holds the old version of the site.</p>
 			<label className="block" htmlFor="archive-password">Password</label>
 			<input id="archive-password" name="password" type="password" autoFocus autoComplete="off"
-				className="w-full border-2 border-[#1d1d1d] bg-white px-2 py-1 outline-none focus:border-[#1f5fbf]" />
-			{error && <p className="text-[#b3261e]" role="alert">Wrong password.</p>}
-			<button className="border-2 border-[#1d1d1d] bg-[#ece6d6] px-4 py-1 shadow-[2px_2px_0_#1d1d1d] active:translate-x-px active:translate-y-px active:shadow-none">Open</button>
+				className="w-full border-2 border-(--desk-ink) bg-(--desk-input) px-2 py-1 outline-none focus:border-(--desk-accent)" />
+			{error && <p className="text-(--desk-error)" role="alert">Wrong password.</p>}
+			<button className="border-2 border-(--desk-ink) bg-(--desk-window) px-4 py-1 shadow-[2px_2px_0_var(--desk-line)] active:translate-x-px active:translate-y-px active:shadow-none">Open</button>
 		</form>
 	);
 }
@@ -137,7 +139,7 @@ export default function Desk({ about, resume, projects, experiences, personal }:
 					{projects.map((p) => (
 						<button key={p.slug} onClick={() => open(`p:${p.slug}`, `${p.slug}.md`, 620)} className="group flex flex-col items-center gap-1 p-1 text-center text-xs">
 							<Thumb src={p.thumbnail} />
-							<span className="group-hover:bg-[#1f5fbf] group-hover:text-white">{p.name}</span>
+							<span className="group-hover:bg-(--desk-accent) group-hover:text-white">{p.name}</span>
 						</button>
 					))}
 				</div>
@@ -148,22 +150,22 @@ export default function Desk({ about, resume, projects, experiences, personal }:
 				<>
 					{p.thumbnail && (
 						// eslint-disable-next-line @next/next/no-img-element
-						<img src={p.thumbnail} alt={p.name} className="mb-3 w-full border border-[#1d1d1d]" />
+						<img src={p.thumbnail} alt={p.name} className="mb-3 w-full border border-(--desk-ink)" />
 					)}
 					<Md>{p.content.trim() || p.summary}</Md>
 					{p.pictures.length > 0 && <Gallery pictures={p.pictures} alt={p.name} />}
-					<a href={`/projects/${p.slug}/`} className="mt-4 inline-block underline hover:bg-[#1f5fbf] hover:text-white">Open as its own page (to share)</a>
+					<a href={`/projects/${p.slug}/`} className="mt-4 inline-block underline hover:bg-(--desk-accent) hover:text-white">Open as its own page (to share)</a>
 				</>
 			);
 		}
 		if (id === "experience")
 			return (
-				<ul className="divide-y divide-[#1d1d1d]/20 text-sm">
+				<ul className="divide-y divide-(--desk-ink)/20 text-sm">
 					{experiences.map((e) => (
 						<li key={e.slug}>
-							<button onClick={() => open(`e:${e.slug}`, `${e.slug}.md`, 600)} className="flex w-full items-center gap-3 py-2 text-left hover:bg-[#1f5fbf] hover:text-white">
+							<button onClick={() => open(`e:${e.slug}`, `${e.slug}.md`, 600)} className="flex w-full items-center gap-3 py-2 text-left hover:bg-(--desk-accent) hover:text-white">
 								{/* eslint-disable-next-line @next/next/no-img-element */}
-								<img src={e.thumbnail} alt="" className="h-10 w-10 shrink-0 border border-[#1d1d1d] bg-white object-contain" />
+								<img src={e.thumbnail} alt="" className="h-10 w-10 shrink-0 border border-(--desk-ink) bg-white object-contain" />
 								<span className="flex-1"><b>{e.employer}</b><br />{e.role}</span>
 								<span className="whitespace-nowrap opacity-80">{e.startDate} – {e.endDate}</span>
 							</button>
@@ -177,7 +179,7 @@ export default function Desk({ about, resume, projects, experiences, personal }:
 				<>
 					<div className="mb-4 flex items-center gap-3">
 						{/* eslint-disable-next-line @next/next/no-img-element */}
-						<img src={e.thumbnail} alt={e.employer} className="h-14 w-14 border border-[#1d1d1d] bg-white object-contain" />
+						<img src={e.thumbnail} alt={e.employer} className="h-14 w-14 border border-(--desk-ink) bg-white object-contain" />
 						<div>
 							<p className={`${deskPixel.className} text-2xl leading-none`}>{e.role}</p>
 							<p className="opacity-70">{e.employer} · {e.startDate} – {e.endDate}</p>
@@ -193,7 +195,7 @@ export default function Desk({ about, resume, projects, experiences, personal }:
 					{personal.map((h) => (
 						<button key={h.slug} onClick={() => open(`h:${h.slug}`, `${h.slug}.md`, 520)} className="group flex flex-col items-center gap-1 p-1 text-center text-xs">
 							<Thumb src={h.thumbnail} />
-							<span className="group-hover:bg-[#1f5fbf] group-hover:text-white">{h.name}</span>
+							<span className="group-hover:bg-(--desk-accent) group-hover:text-white">{h.name}</span>
 						</button>
 					))}
 				</div>
@@ -212,7 +214,7 @@ export default function Desk({ about, resume, projects, experiences, personal }:
 			<div className="space-y-3">
 				<p>Send me a message:</p>
 				{contactInfo.map((c) => (
-					<a key={c.name} href={c.link} className="flex items-center gap-2 underline hover:bg-[#1f5fbf] hover:text-white">
+					<a key={c.name} href={c.link} className="flex items-center gap-2 underline hover:bg-(--desk-accent) hover:text-white">
 						<c.icon className="h-5 w-5" aria-hidden /> {c.name}: {c.value}
 					</a>
 				))}
@@ -230,12 +232,12 @@ export default function Desk({ about, resume, projects, experiences, personal }:
 	];
 
 	return (
-		<main className={`${deskMono.className} relative h-dvh overflow-hidden bg-[#2a6f6b] text-[#1d1d1d] [background-image:radial-gradient(#ffffff14_1px,transparent_1px)] [background-size:4px_4px]`}>
+		<main className={`${deskMono.className} relative h-dvh overflow-hidden bg-(--desk-bg) text-(--desk-ink) [background-image:radial-gradient(#ffffff14_1px,transparent_1px)] [background-size:4px_4px]`}>
 			<h1 className="sr-only text-white">{NAME}, {ROLE}</h1>
 			{/* Without JavaScript the desktop can't open windows: show a plain list instead */}
 			<noscript>
 				<style>{"#desk-boot{display:none}"}</style>
-				<div className="absolute inset-x-2 top-12 z-[600] max-h-[85dvh] overflow-y-auto border-2 border-[#1d1d1d] bg-[#ece6d6] p-4">
+				<div className="absolute inset-x-2 top-12 z-[600] max-h-[85dvh] overflow-y-auto border-2 border-(--desk-ink) bg-(--desk-window) p-4">
 					<p className="font-semibold">{NAME}</p>
 					<p className="mb-3">{about}</p>
 					<ul className="list-disc pl-5">
@@ -257,17 +259,18 @@ export default function Desk({ about, resume, projects, experiences, personal }:
 			)}
 
 			{/* Menu bar */}
-			<div className="absolute inset-x-0 top-0 z-[400] flex h-9 items-center justify-between border-b-2 border-[#1d1d1d] bg-[#ece6d6] px-3 text-sm">
+			<div className="absolute inset-x-0 top-0 z-[400] flex h-9 items-center justify-between border-b-2 border-(--desk-ink) bg-(--desk-window) px-3 text-sm">
 				<span className="flex items-center gap-2 font-semibold">
 					{/* eslint-disable-next-line @next/next/no-img-element */}
-					<img src={NavLinks.logo.icon} alt="" className="h-6 w-6" /> PunOS
+					<img src={NavLinks.logo.icon} alt="" className="desk-logo h-6 w-6" /> PunOS
 				</span>
 				<span className="hidden gap-2 md:flex">
 					{wins.map((w) => (
-						<button key={w.id} onClick={() => focus(w.id)} className="border border-[#1d1d1d] px-2 hover:bg-[#1f5fbf] hover:text-white">{w.title}</button>
+						<button key={w.id} onClick={() => focus(w.id)} className="border border-(--desk-ink) px-2 hover:bg-(--desk-accent) hover:text-white">{w.title}</button>
 					))}
 				</span>
 				<span className="flex items-center gap-2">
+					<ThemeToggle />
 					{/* Hidden: the classic site, behind a password */}
 					<button onClick={() => open("archive", "archive.lock", 360)} aria-label="Archive"
 						className="grid h-7 w-7 place-items-center opacity-15 transition-opacity hover:opacity-70 focus-visible:opacity-100">
@@ -288,7 +291,7 @@ export default function Desk({ about, resume, projects, experiences, personal }:
 				{desktop.map((d) => (
 					<button key={d.id} onClick={d.onOpen} className="group flex w-24 flex-col items-center gap-1 text-center text-xs text-white">
 						<AppIcon src={d.src} pixel={d.pixel} />
-						<span className="px-1 [text-shadow:1px_1px_0_#000] group-hover:bg-[#1f5fbf] group-focus-visible:bg-[#1f5fbf]">{d.label}</span>
+						<span className="px-1 [text-shadow:1px_1px_0_#000] group-hover:bg-(--desk-accent) group-focus-visible:bg-(--desk-accent)">{d.label}</span>
 					</button>
 				))}
 			</div>
@@ -297,7 +300,7 @@ export default function Desk({ about, resume, projects, experiences, personal }:
 			{wins.map((w) => (
 				<section key={w.id} onPointerDown={() => focus(w.id)} aria-label={w.title}
 					style={{ zIndex: w.z, "--x": `${w.x}px`, "--y": `${w.y}px`, "--w": `${w.w}px` } as React.CSSProperties}
-					className="desk-pop absolute inset-x-2 bottom-4 top-[15.5rem] flex flex-col border-2 border-[#1d1d1d] bg-[#ece6d6] shadow-[6px_6px_0_#1d1d1d] md:inset-auto md:left-(--x) md:top-(--y) md:max-h-[72vh] md:w-(--w)">
+					className="desk-pop absolute inset-x-2 bottom-4 top-[15.5rem] flex flex-col border-2 border-(--desk-ink) bg-(--desk-window) shadow-[6px_6px_0_var(--desk-line)] md:inset-auto md:left-(--x) md:top-(--y) md:max-h-[72vh] md:w-(--w)">
 					<header
 						onPointerDown={(e) => {
 							if (window.innerWidth < 768 || (e.target as HTMLElement).closest("button")) return;
@@ -309,9 +312,9 @@ export default function Desk({ about, resume, projects, experiences, personal }:
 							el.addEventListener("pointermove", mv);
 							el.addEventListener("pointerup", up);
 						}}
-						className={`${deskPixel.className} flex h-8 shrink-0 cursor-grab items-center justify-between bg-[#1f5fbf] px-2 text-xl text-white active:cursor-grabbing [background-image:repeating-linear-gradient(0deg,#ffffff22_0_1px,transparent_1px_3px)]`}>
+						className={`${deskPixel.className} flex h-8 shrink-0 cursor-grab items-center justify-between bg-(--desk-accent) px-2 text-xl text-white active:cursor-grabbing [background-image:repeating-linear-gradient(0deg,#ffffff22_0_1px,transparent_1px_3px)]`}>
 						<span className="truncate">{w.title}</span>
-						<button onClick={() => close(w.id)} aria-label={`Close ${w.title}`} className="grid h-6 w-6 place-items-center border border-white bg-[#ece6d6] text-base leading-none text-[#1d1d1d] hover:bg-[#d94a3a] hover:text-white">×</button>
+						<button onClick={() => close(w.id)} aria-label={`Close ${w.title}`} className="grid h-6 w-6 place-items-center border border-white bg-(--desk-window) text-base leading-none text-(--desk-ink) hover:bg-[#d94a3a] hover:text-white">×</button>
 					</header>
 					<div className="overflow-y-auto p-4 text-[15px] leading-relaxed">{body(w.id)}</div>
 				</section>
@@ -325,7 +328,7 @@ function Gallery({ pictures, alt }: { pictures: string[]; alt: string }) {
 		<div className="mt-4 grid grid-cols-2 gap-2">
 			{pictures.map((src, i) => (
 				// eslint-disable-next-line @next/next/no-img-element
-				<img key={src} src={src} alt={`${alt}, photo ${i + 1}`} loading="lazy" className="aspect-square w-full border border-[#1d1d1d] object-cover" />
+				<img key={src} src={src} alt={`${alt}, photo ${i + 1}`} loading="lazy" className="aspect-square w-full border border-(--desk-ink) object-cover" />
 			))}
 		</div>
 	);
